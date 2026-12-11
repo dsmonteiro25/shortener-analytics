@@ -1,0 +1,5 @@
+﻿node_modules/
+dist/
+.env
+projeto_completo.txt
+*.zip

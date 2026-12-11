@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Url {
+  id          String     @id @default(uuid())
+  code        String     @unique
+  originalUrl String
+  createdAt   DateTime   @default(now())
+  clicks      ClickLog[]
+
+  @@map("urls")
+}
+
+model ClickLog {
+  id        String   @id @default(uuid())
+  urlId     String
+  userAgent String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  url Url @relation(fields: [urlId], references: [id], onDelete: Cascade)
+
+  @@map("click_logs")
+}
